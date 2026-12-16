@@ -1,5 +1,6 @@
 using CentreFormation.Data;
 using CentreFormation.Models;
+using CentreFormation.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,8 +10,6 @@ namespace CentreFormation.Pages.Inscriptions;
 
 public class CreateModel(ApplicationDbContext context, ILogger<CreateModel> logger) : PageModel
 {
-    private static readonly string[] StatutsDisponibles = ["En attente", "Confirmée", "Annulée"];
-
     [BindProperty]
     public Inscription Inscription { get; set; } = new();
 
@@ -28,13 +27,12 @@ public class CreateModel(ApplicationDbContext context, ILogger<CreateModel> logg
             ModelState.AddModelError("Inscription.StagiaireId", "Sélectionnez un stagiaire existant.");
         if (!await context.Formations.AnyAsync(formation => formation.Id == Inscription.FormationId))
             ModelState.AddModelError("Inscription.FormationId", "Sélectionnez une formation existante.");
-        if (!StatutsDisponibles.Contains(Inscription.Statut, StringComparer.Ordinal))
-            ModelState.AddModelError("Inscription.Statut", "Sélectionnez un statut valide.");
-
-        if (ModelState.IsValid && await context.Inscriptions.AnyAsync(inscription =>
-                inscription.StagiaireId == Inscription.StagiaireId
-                && inscription.FormationId == Inscription.FormationId))
-            ModelState.AddModelError(string.Empty, "Ce stagiaire est déjà inscrit à cette formation.");
+        if (ModelState.IsValid)
+        {
+            foreach (var (cle, message) in await ReglesCentre.ValiderInscriptionAsync(
+                         context, Inscription.StagiaireId, Inscription.FormationId, Inscription.Statut))
+                ModelState.AddModelError(cle, message);
+        }
 
         if (!ModelState.IsValid)
         {
@@ -66,6 +64,6 @@ public class CreateModel(ApplicationDbContext context, ILogger<CreateModel> logg
         Formations = await context.Formations.AsNoTracking().OrderBy(formation => formation.Intitule)
             .Select(formation => new SelectListItem(formation.Intitule, formation.Id.ToString()))
             .ToListAsync();
-        Statuts = StatutsDisponibles.Select(statut => new SelectListItem(statut, statut)).ToList();
+        Statuts = StatutsInscription.Tous.Select(statut => new SelectListItem(statut, statut)).ToList();
     }
 }

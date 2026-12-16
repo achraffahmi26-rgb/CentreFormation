@@ -8,7 +8,7 @@
 }
 <div class="sidebar-content">
     <a class="brand" asp-page="@(isAuthenticated ? "/Dashboard/Index" : "/Index")">
-        <span class="brand-mark">GCF</span>
+        <span class="brand-mark"><partial name="_BrandMark" /></span>
         <span><strong>Gestion Centre de Formation</strong><small>Formation professionnelle</small></span>
     </a>
     @if (isAuthenticated && hasApplicationRole)

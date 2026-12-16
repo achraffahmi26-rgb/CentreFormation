@@ -14,6 +14,7 @@
         <dt class="col-sm-4">Date d'embauche</dt><dd class="col-sm-8">@Model.Formateur.DateEmbauche.ToString("dd/MM/yyyy")</dd>
         <dt class="col-sm-4">Salaire de base</dt><dd class="col-sm-8">@Model.Formateur.SalaireBase.ToString("N2") MAD</dd>
         <dt class="col-sm-4">Nombre d'heures</dt><dd class="col-sm-8">@Model.Formateur.NombreHeures</dd>
+        <dt class="col-sm-4">Formations animées</dt><dd class="col-sm-8">@(Model.Formateur.Formations.Count == 0 ? "Aucune pour le moment" : string.Join(", ", Model.Formateur.Formations.OrderBy(f => f.DateDebut).Select(f => f.Intitule)))</dd>
     </dl>
     <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Formateur.Id">Modifier</a>
 </section>

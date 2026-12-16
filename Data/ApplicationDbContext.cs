@@ -46,6 +46,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(formation => formation.SalleId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<Formation>()
+            .HasOne(formation => formation.Formateur)
+            .WithMany(formateur => formateur.Formations)
+            .HasForeignKey(formation => formation.FormateurId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<Inscription>()
             .HasOne(inscription => inscription.Stagiaire)
             .WithMany(stagiaire => stagiaire.Inscriptions)
@@ -58,8 +64,11 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .HasForeignKey(inscription => inscription.FormationId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        // Un seul dossier actif par stagiaire et par formation : les inscriptions
+        // annulées restent dans l'historique sans bloquer une réinscription.
         modelBuilder.Entity<Inscription>()
             .HasIndex(inscription => new { inscription.StagiaireId, inscription.FormationId })
-            .IsUnique();
+            .IsUnique()
+            .HasFilter($"\"Statut\" <> '{StatutsInscription.Annulee}'");
     }
 }

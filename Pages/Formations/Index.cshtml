@@ -12,7 +12,7 @@
 </div>
 <section class="content-card">
     <form method="get" class="row g-2 align-items-center mb-3">
-        <div class="col-12 col-md-6 col-lg-4"><label class="visually-hidden" asp-for="Recherche">Recherche</label><input asp-for="Recherche" class="form-control" placeholder="Intitulé ou salle" /></div>
+        <div class="col-12 col-md-6 col-lg-4"><label class="visually-hidden" asp-for="Recherche">Recherche</label><input asp-for="Recherche" class="form-control" placeholder="Intitulé, salle ou formateur" /></div>
         <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
         @if (!string.IsNullOrWhiteSpace(Model.Recherche)) { <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div> }
     </form>
@@ -23,10 +23,10 @@
     else
     {
         <div class="table-responsive"><table class="table data-table align-middle">
-            <thead><tr><th>Intitulé</th><th>Période</th><th>Salle</th><th>Prix</th><th>Durée</th><th class="text-end">Actions</th></tr></thead>
+            <thead><tr><th>Intitulé</th><th>Période</th><th>Formateur</th><th>Salle</th><th>Prix</th><th>Durée</th><th class="text-end">Actions</th></tr></thead>
             <tbody>@foreach (var formation in Model.Formations)
             {
-                <tr><td><strong>@formation.Intitule</strong><div class="text-secondary small">@formation.Description</div></td><td>@formation.DateDebut.ToString("dd/MM/yyyy") – @formation.DateFin.ToString("dd/MM/yyyy")</td><td>@formation.Salle.Nom</td><td>@formation.Prix.ToString("N2") MAD</td><td>@formation.NombreHeures h</td>
+                <tr><td><strong>@formation.Intitule</strong><div class="text-secondary small">@formation.Description</div></td><td>@formation.DateDebut.ToString("dd/MM/yyyy") – @formation.DateFin.ToString("dd/MM/yyyy")</td><td>@(formation.Formateur is null ? "Non assigné" : $"{formation.Formateur.Prenom} {formation.Formateur.Nom}")</td><td>@formation.Salle.Nom</td><td>@formation.Prix.ToString("N2") MAD</td><td>@formation.NombreHeures h</td>
                 <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@formation.Id">Détails</a>@if (User.IsInRole("Admin")) { <a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@formation.Id">Modifier</a><a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@formation.Id">Supprimer</a> }</div></td></tr>
             }</tbody>
         </table></div>

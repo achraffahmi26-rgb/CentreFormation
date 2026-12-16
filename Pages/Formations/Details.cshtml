@@ -12,6 +12,7 @@
         <dt class="col-sm-4">Date de fin</dt><dd class="col-sm-8">@Model.Formation.DateFin.ToString("dd/MM/yyyy")</dd>
         <dt class="col-sm-4">Prix</dt><dd class="col-sm-8">@Model.Formation.Prix.ToString("N2") MAD</dd>
         <dt class="col-sm-4">Durée</dt><dd class="col-sm-8">@Model.Formation.NombreHeures heures</dd>
+        <dt class="col-sm-4">Formateur</dt><dd class="col-sm-8">@(Model.Formation.Formateur is null ? "Non assigné" : $"{Model.Formation.Formateur.Prenom} {Model.Formation.Formateur.Nom} · {Model.Formation.Formateur.Specialite}")</dd>
         <dt class="col-sm-4">Salle</dt><dd class="col-sm-8">@Model.Formation.Salle.Nom (@Model.Formation.Salle.Capacite places)</dd>
     </dl>
     <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Formation.Id">Modifier</a>

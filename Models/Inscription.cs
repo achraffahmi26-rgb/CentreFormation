@@ -4,6 +4,15 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace CentreFormation.Models;
 
+public static class StatutsInscription
+{
+    public const string EnAttente = "En attente";
+    public const string Confirmee = "Confirmée";
+    public const string Annulee = "Annulée";
+
+    public static readonly string[] Tous = [EnAttente, Confirmee, Annulee];
+}
+
 public class Inscription
 {
     public int Id { get; set; }

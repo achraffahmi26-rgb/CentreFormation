@@ -1,5 +1,6 @@
 using CentreFormation.Data;
 using CentreFormation.Models;
+using CentreFormation.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -9,8 +10,6 @@ namespace CentreFormation.Pages.Inscriptions;
 
 public class EditModel(ApplicationDbContext context, ILogger<EditModel> logger) : PageModel
 {
-    private static readonly string[] StatutsDisponibles = ["En attente", "Confirmée", "Annulée"];
-
     [BindProperty]
     public int Id { get; set; }
 
@@ -40,16 +39,17 @@ public class EditModel(ApplicationDbContext context, ILogger<EditModel> logger) 
 
     public async Task<IActionResult> OnPostAsync()
     {
-        if (!StatutsDisponibles.Contains(Statut, StringComparer.Ordinal))
-            ModelState.AddModelError(nameof(Statut), "Sélectionnez un statut valide.");
+        var inscription = await context.Inscriptions.FirstOrDefaultAsync(item => item.Id == Id);
+        if (inscription is null) return NotFound();
+        foreach (var (cle, message) in await ReglesCentre.ValiderInscriptionAsync(
+                     context, inscription.StagiaireId, inscription.FormationId, Statut, Id))
+            ModelState.AddModelError(cle == "Inscription.Statut" ? nameof(Statut) : cle, message);
         if (!ModelState.IsValid)
         {
             await ChargerContexteAsync();
             ChargerStatuts();
             return Page();
         }
-        var inscription = await context.Inscriptions.FirstOrDefaultAsync(item => item.Id == Id);
-        if (inscription is null) return NotFound();
         inscription.Statut = Statut;
         try
         {
@@ -82,6 +82,6 @@ public class EditModel(ApplicationDbContext context, ILogger<EditModel> logger) 
 
     private void ChargerStatuts()
     {
-        Statuts = StatutsDisponibles.Select(statut => new SelectListItem(statut, statut)).ToList();
+        Statuts = StatutsInscription.Tous.Select(statut => new SelectListItem(statut, statut)).ToList();
     }
 }

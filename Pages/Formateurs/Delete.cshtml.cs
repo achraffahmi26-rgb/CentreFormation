@@ -26,6 +26,11 @@ public class DeleteModel(ApplicationDbContext context, ILogger<DeleteModel> logg
     {
         var formateur = await context.Formateurs.FirstOrDefaultAsync(item => item.Id == Id);
         if (formateur is null) return NotFound();
+        if (await context.Formations.AnyAsync(formation => formation.FormateurId == Id))
+        {
+            TempData["Erreur"] = "Ce formateur est associé à des formations et ne peut pas être supprimé.";
+            return RedirectToPage("Index");
+        }
         context.Formateurs.Remove(formateur);
         try
         {

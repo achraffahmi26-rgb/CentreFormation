@@ -95,6 +95,22 @@ builder.Services.AddHostedService<IdentityRoleSeeder>();
 
 var app = builder.Build();
 
+// Premier démarrage : appliquer les migrations pour que la base soit prête
+// sans étape manuelle, puis, si demandé, insérer les données de démonstration.
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    await dbContext.Database.MigrateAsync();
+
+    var seedDemo = builder.Configuration.GetValue<bool>("SeedDemoData")
+        || string.Equals(
+            Environment.GetEnvironmentVariable("CENTREFORMATION_SEED_DEMO"),
+            "true",
+            StringComparison.OrdinalIgnoreCase);
+    if (seedDemo)
+        await DemoDataSeeder.SeedIfEmptyAsync(dbContext);
+}
+
 if (args.Contains("--bootstrap-admin", StringComparer.OrdinalIgnoreCase))
 {
     await FirstAdminBootstrapper.CreateFromEnvironmentAsync(app.Services);

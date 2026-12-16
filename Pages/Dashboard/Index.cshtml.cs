@@ -36,6 +36,7 @@ public class IndexModel(ApplicationDbContext context) : PageModel
         FormationsRecentes = await context.Formations
             .AsNoTracking()
             .Include(formation => formation.Salle)
+            .Include(formation => formation.Formateur)
             .OrderByDescending(formation => formation.DateDebut)
             .Take(5)
             .ToListAsync();

@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace CentreFormation.Models;
 
@@ -12,6 +14,9 @@ public class Formateur : Employe
     [Display(Name = "Nombre d'heures")]
     [Range(0, 10000, ErrorMessage = "Le nombre d'heures ne peut pas être négatif")]
     public int NombreHeures { get; set; }
+
+    [BindNever, ValidateNever]
+    public ICollection<Formation> Formations { get; set; } = new List<Formation>();
 
     public override decimal CalculTotalSalaire(decimal remHeure)
     {

@@ -4,13 +4,17 @@
     ViewData["Title"] = "Ajouter une formation";
 }
 <div class="page-heading"><div><span class="eyebrow">NOUVEAU PROGRAMME</span><h1>Ajouter une formation</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
-@if (!Model.Salles.Any())
+@if (!Model.Salles.Any() || !Model.Formateurs.Any())
 {
-    <div class="alert alert-warning">Créez d'abord une salle pour pouvoir planifier une formation. <a asp-page="/Salles/Create">Ajouter une salle</a></div>
+    <div class="alert alert-warning">
+        Pour planifier une formation, il faut au moins une salle disponible et un formateur.
+        @if (!Model.Salles.Any()) { <a asp-page="/Salles/Create">Ajouter une salle</a> }
+        @if (!Model.Formateurs.Any()) { <a asp-page="/Formateurs/Create">Ajouter un formateur</a> }
+    </div>
 }
 <form method="post" class="form-card">
     <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
     <partial name="_FormFields" for="Formation" />
-    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary" disabled="@(!Model.Salles.Any())">Enregistrer</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary" disabled="@(!Model.Salles.Any() || !Model.Formateurs.Any())">Enregistrer</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
 </form>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

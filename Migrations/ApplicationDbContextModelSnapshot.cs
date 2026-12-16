@@ -102,6 +102,9 @@ namespace CentreFormation.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("FormateurId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Intitule")
                         .IsRequired()
                         .HasMaxLength(150)
@@ -117,6 +120,8 @@ namespace CentreFormation.Migrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("FormateurId");
 
                     b.HasIndex("SalleId");
 
@@ -148,7 +153,8 @@ namespace CentreFormation.Migrations
                     b.HasIndex("FormationId");
 
                     b.HasIndex("StagiaireId", "FormationId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("\"Statut\" <> 'Annulée'");
 
                     b.ToTable("Inscriptions");
                 });
@@ -407,11 +413,18 @@ namespace CentreFormation.Migrations
 
             modelBuilder.Entity("CentreFormation.Models.Formation", b =>
                 {
+                    b.HasOne("CentreFormation.Models.Formateur", "Formateur")
+                        .WithMany("Formations")
+                        .HasForeignKey("FormateurId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("CentreFormation.Models.Salle", "Salle")
                         .WithMany("Formations")
                         .HasForeignKey("SalleId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Formateur");
 
                     b.Navigation("Salle");
                 });
@@ -499,6 +512,11 @@ namespace CentreFormation.Migrations
             modelBuilder.Entity("CentreFormation.Models.Stagiaire", b =>
                 {
                     b.Navigation("Inscriptions");
+                });
+
+            modelBuilder.Entity("CentreFormation.Models.Formateur", b =>
+                {
+                    b.Navigation("Formations");
                 });
 #pragma warning restore 612, 618
         }

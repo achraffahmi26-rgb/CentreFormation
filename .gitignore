@@ -1,11 +1,25 @@
+# Build
 bin/
 obj/
-.vs/
-.vscode/
+TestResults/
 *.user
 *.suo
-appsettings.Development.json
+
+# IDE
+.vs/
+.vscode/
+
+# Base de données locale
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
+
+# Secrets et configuration locale
 .env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Local.json
+*.pfx
+*.key

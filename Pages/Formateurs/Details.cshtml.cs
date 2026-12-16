@@ -12,7 +12,7 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
 
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        var formateur = await context.Formateurs.AsNoTracking().FirstOrDefaultAsync(item => item.Id == id);
+        var formateur = await context.Formateurs.AsNoTracking().Include(item => item.Formations).FirstOrDefaultAsync(item => item.Id == id);
         if (formateur is null) return NotFound();
         Formateur = formateur;
         return Page();

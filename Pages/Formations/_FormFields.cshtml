@@ -1,7 +1,8 @@
 @model CentreFormation.Models.Formation
 <div class="row g-3">
-    <div class="col-md-8"><label asp-for="Intitule" class="form-label"></label><input asp-for="Intitule" class="form-control" /><span asp-validation-for="Intitule" class="text-danger"></span></div>
-    <div class="col-md-4"><label asp-for="SalleId" class="form-label">Salle</label><select asp-for="SalleId" asp-items="ViewBag.Salles" class="form-select"><option value="">Choisir une salle</option></select><span asp-validation-for="SalleId" class="text-danger"></span></div>
+    <div class="col-md-12"><label asp-for="Intitule" class="form-label"></label><input asp-for="Intitule" class="form-control" /><span asp-validation-for="Intitule" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="SalleId" class="form-label">Salle</label><select asp-for="SalleId" asp-items="ViewBag.Salles" class="form-select"><option value="">Choisir une salle</option></select><span asp-validation-for="SalleId" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="FormateurId" class="form-label">Formateur</label><select asp-for="FormateurId" asp-items="ViewBag.Formateurs" class="form-select"><option value="">Choisir un formateur</option></select><span asp-validation-for="FormateurId" class="text-danger"></span></div>
     <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="3"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
     <div class="col-md-6"><label asp-for="DateDebut" class="form-label"></label><input asp-for="DateDebut" type="date" class="form-control" /><span asp-validation-for="DateDebut" class="text-danger"></span></div>
     <div class="col-md-6"><label asp-for="DateFin" class="form-label"></label><input asp-for="DateFin" type="date" class="form-control" /><span asp-validation-for="DateFin" class="text-danger"></span></div>

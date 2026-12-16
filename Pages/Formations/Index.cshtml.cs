@@ -15,11 +15,11 @@ public class IndexModel(ApplicationDbContext context) : PageModel
 
     public async Task OnGetAsync()
     {
-        IQueryable<Formation> requete = context.Formations.AsNoTracking().Include(formation => formation.Salle);
+        IQueryable<Formation> requete = context.Formations.AsNoTracking().Include(formation => formation.Salle).Include(formation => formation.Formateur);
         if (!string.IsNullOrWhiteSpace(Recherche))
         {
             var terme = Recherche.Trim();
-            requete = requete.Where(formation => formation.Intitule.Contains(terme) || formation.Salle.Nom.Contains(terme));
+            requete = requete.Where(formation => formation.Intitule.Contains(terme) || formation.Salle.Nom.Contains(terme) || (formation.Formateur != null && (formation.Formateur.Nom.Contains(terme) || formation.Formateur.Prenom.Contains(terme))));
         }
         Formations = await requete.OrderByDescending(formation => formation.DateDebut).ToListAsync();
     }

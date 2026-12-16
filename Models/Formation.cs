@@ -31,10 +31,19 @@ public class Formation : IValidatableObject
     [Range(1, 10000, ErrorMessage = "Le nombre d'heures doit être supérieur à zéro")]
     public int NombreHeures { get; set; }
 
+    [Display(Name = "Salle")]
     public int SalleId { get; set; }
 
     [BindNever, ValidateNever]
     public Salle Salle { get; set; } = null!;
+
+    // Nullable en base pour les formations créées avant l'ajout du formateur ;
+    // le choix d'un formateur est exigé dans les formulaires d'ajout et de modification.
+    [Display(Name = "Formateur")]
+    public int? FormateurId { get; set; }
+
+    [BindNever, ValidateNever]
+    public Formateur? Formateur { get; set; }
 
     [BindNever, ValidateNever]
     public ICollection<Inscription> Inscriptions { get; set; } = new List<Inscription>();

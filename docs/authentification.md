@@ -2,25 +2,22 @@
 
 L'application utilise ASP.NET Core Identity avec les rôles `Admin` et `Employe`. Les comptes de connexion (`ApplicationUser`) restent distincts des personnes et employés métier.
 
-## Appliquer la migration
+## Base de données au premier démarrage
 
-La migration additive `20261214110000_AddIdentity` crée les tables `AspNet*` et leurs index. Elle ne modifie pas les tables métier. Arrêtez l'application, vérifiez la migration, puis appliquez-la depuis le dossier du projet après autorisation :
+Les migrations Entity Framework sont appliquées automatiquement au démarrage
+de l'application : sur une machine neuve, `dotnet run` crée la base SQLite
+définie par `ConnectionStrings:DefaultConnection` dans `appsettings.json`,
+avec les tables métier et les tables `AspNet*` d'Identity. Aucune commande
+manuelle n'est nécessaire.
 
-```powershell
-dotnet ef database update
-```
-
-Cette commande cible la base définie par `ConnectionStrings:DefaultConnection` dans `appsettings.json`. Ne l'exécutez pas sur la base de production avant d'avoir sauvegardé celle-ci et obtenu l'approbation requise.
-
-Alignez également l'outil EF global sur la version des packages du projet pour éviter les avertissements de compatibilité :
-
-```powershell
-dotnet tool update --global dotnet-ef --version 10.0.16
-```
+Pour remplir une base encore vide avec des données de démonstration (salles,
+formateurs, stagiaires, formations, inscriptions), définissez la variable
+d'environnement `CENTREFORMATION_SEED_DEMO=true` avant le premier lancement.
+Aucun compte de connexion n'est créé par cette option.
 
 ## Créer le premier compte Admin
 
-Après l'application de la migration, ouvrez PowerShell dans le dossier du projet. Les variables sont lues uniquement par le processus de provisionnement et supprimées ensuite. Le mot de passe est saisi sans être affiché et n'est jamais inscrit dans le code :
+Ouvrez PowerShell dans le dossier du projet. Les variables sont lues uniquement par le processus de provisionnement et supprimées ensuite. Le mot de passe est saisi sans être affiché et n'est jamais inscrit dans le code :
 
 ```powershell
 $env:CENTREFORMATION_ADMIN_USERNAME = Read-Host "Identifiant Admin"

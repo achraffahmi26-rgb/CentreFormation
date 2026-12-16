@@ -14,6 +14,7 @@ public class DetailsModel(ApplicationDbContext context) : PageModel
     {
         var formation = await context.Formations.AsNoTracking()
             .Include(item => item.Salle)
+            .Include(item => item.Formateur)
             .FirstOrDefaultAsync(item => item.Id == id);
         if (formation is null) return NotFound();
         Formation = formation;
