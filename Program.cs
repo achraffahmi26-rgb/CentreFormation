@@ -139,3 +139,6 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+
+// Visible pour les tests d'intégration (WebApplicationFactory<Program>).
+public partial class Program { }

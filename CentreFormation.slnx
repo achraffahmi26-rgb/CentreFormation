@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CentreFormation.csproj" />
+  <Project Path="CentreFormation.Tests/CentreFormation.Tests.csproj" />
+</Solution>

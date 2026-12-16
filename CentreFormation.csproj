@@ -15,4 +15,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
   </ItemGroup>
 
+  <!-- Le projet de tests vit dans le même dossier : ne pas compiler ses fichiers ici. -->
+  <ItemGroup>
+    <Compile Remove="CentreFormation.Tests\**\*.cs" />
+    <Content Remove="CentreFormation.Tests\**\*" />
+    <None Remove="CentreFormation.Tests\**\*" />
+  </ItemGroup>
+
 </Project>

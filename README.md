@@ -96,7 +96,31 @@ Pages/        Pages Razor (une page = un écran, code associé en C#)
 Migrations/   Historique des migrations de la base de données
 wwwroot/      Fichiers statiques (CSS du thème verre, JavaScript, Bootstrap)
 docs/         Documentation (authentification, captures d'écran)
+CentreFormation.Tests/  Tests automatisés xUnit (règles métier, inscriptions,
+              autorisations, CRUD) sur bases SQLite isolées
 ```
+
+## Tests
+
+Le projet `CentreFormation.Tests` contient les tests automatisés (xUnit) :
+règles métier de `ReglesCentre` (conflits de salle, disponibilité, capacité),
+inscriptions (doublon actif, réinscription après annulation, suppressions
+bloquées), autorisations côté serveur (visiteur, Employé, Admin, y compris
+les POST directs) et CRUD des stagiaires. Chaque test utilise une base
+SQLite isolée (mémoire ou fichier temporaire) : la base réelle
+`centreformation.db` n'est jamais touchée.
+
+Prérequis : le SDK .NET 10 (le runner de tests est configuré dans
+`global.json`). Depuis la racine du projet :
+
+```bash
+dotnet test
+```
+
+Les comptes et le mot de passe définis dans le projet de tests sont des
+données de test locales, créées uniquement dans la base temporaire des
+tests. Ils ne doivent jamais être utilisés en production ni en dehors
+de l'environnement de test.
 
 ## Configuration
 
