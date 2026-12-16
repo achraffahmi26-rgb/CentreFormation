@@ -1,0 +1,51 @@
+@page
+@model CentreFormation.Pages.Users.IndexModel
+@{
+    ViewData["Title"] = "Gestion des utilisateurs";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ADMINISTRATION</span><h1>Gestion des utilisateurs</h1><p class="text-secondary mb-0">Comptes de connexion et rôles attribués.</p></div>
+    <a class="btn btn-primary" asp-page="Create">＋ Créer un compte Employé</a>
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="visually-hidden" asp-for="Recherche">Recherche</label>
+            <input asp-for="Recherche" class="form-control" placeholder="Nom, identifiant ou e-mail" />
+        </div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche))
+        {
+            <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div>
+        }
+    </form>
+    @if (Model.Utilisateurs.Count == 0)
+    {
+        <p class="empty-state">Aucun utilisateur ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>Nom</th><th>Identifiant</th><th>E-mail</th><th>Rôle</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var utilisateur in Model.Utilisateurs)
+                {
+                    <tr>
+                        <td><strong>@utilisateur.NomComplet</strong></td>
+                        <td>@utilisateur.Identifiant</td>
+                        <td>@utilisateur.Email</td>
+                        <td>@string.Join(", ", utilisateur.Roles.Select(role => role == "Employe" ? "Employé" : role))</td>
+                        <td>
+                            <div class="table-actions justify-content-end">
+                                <a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@utilisateur.Id">Modifier</a>
+                                <a class="btn btn-sm btn-light" asp-page="ResetPassword" asp-route-id="@utilisateur.Id">Réinitialiser le mot de passe</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

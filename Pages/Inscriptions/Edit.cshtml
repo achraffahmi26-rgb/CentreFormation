@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Inscriptions.EditModel
+@{
+    ViewData["Title"] = "Modifier le statut";
+}
+<div class="page-heading"><div><span class="eyebrow">SUIVI DU DOSSIER</span><h1>Modifier le statut</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="form-card">
+    <p class="text-secondary">Inscription de <strong>@Model.NomStagiaire</strong> à <strong>@Model.IntituleFormation</strong>.</p>
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <label asp-for="Statut" class="form-label"></label><select asp-for="Statut" asp-items="Model.Statuts" class="form-select"></select><span asp-validation-for="Statut" class="text-danger"></span>
+        <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer le statut</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Salles.DetailsModel
+@{
+    ViewData["Title"] = "Détails de la salle";
+}
+<div class="page-heading"><div><span class="eyebrow">ESPACE DE FORMATION</span><h1>Détails de la salle</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <h2 class="h5 mb-4">@Model.Salle.Nom</h2>
+    <dl class="row mb-4">
+        <dt class="col-sm-4">Capacité</dt><dd class="col-sm-8">@Model.Salle.Capacite places</dd>
+        <dt class="col-sm-4">Équipements</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Salle.Equipement) ? "—" : Model.Salle.Equipement)</dd>
+        <dt class="col-sm-4">Disponibilité</dt><dd class="col-sm-8">@(Model.Salle.Disponibilite ? "Disponible" : "Indisponible")</dd>
+        <dt class="col-sm-4">Formations associées</dt><dd class="col-sm-8">@Model.NombreFormations</dd>
+    </dl>
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Salle.Id">Modifier</a>
+</section>

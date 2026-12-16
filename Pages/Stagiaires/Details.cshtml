@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Stagiaires.DetailsModel
+@{
+    ViewData["Title"] = "Détails du stagiaire";
+}
+<div class="page-heading"><div><span class="eyebrow">DOSSIER STAGIAIRE</span><h1>Détails</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <h2 class="h5 mb-4">@Model.Stagiaire.Prenom @Model.Stagiaire.Nom</h2>
+    <dl class="row mb-4">
+        <dt class="col-sm-4">CNE</dt><dd class="col-sm-8">@Model.Stagiaire.CNE</dd>
+        <dt class="col-sm-4">Niveau d'étude</dt><dd class="col-sm-8">@Model.Stagiaire.NiveauEtude</dd>
+        <dt class="col-sm-4">Adresse email</dt><dd class="col-sm-8">@Model.Stagiaire.Email</dd>
+        <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Stagiaire.Telephone) ? "—" : Model.Stagiaire.Telephone)</dd>
+        <dt class="col-sm-4">Date de naissance</dt><dd class="col-sm-8">@Model.Stagiaire.DateNaissance.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Date d'inscription</dt><dd class="col-sm-8">@Model.Stagiaire.DateInscription.ToString("dd/MM/yyyy")</dd>
+    </dl>
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Stagiaire.Id">Modifier</a>
+</section>

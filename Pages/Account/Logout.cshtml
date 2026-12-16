@@ -1,0 +1,15 @@
+@page
+@model CentreFormation.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Déconnexion";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ESPACE SÉCURISÉ</span><h1>Déconnexion</h1></div>
+</div>
+<section class="content-card">
+    <p>Voulez-vous terminer votre session ?</p>
+    <form method="post">
+        <button type="submit" class="btn btn-primary">Se déconnecter</button>
+        <a class="btn btn-light" asp-page="/Dashboard/Index">Annuler</a>
+    </form>
+</section>

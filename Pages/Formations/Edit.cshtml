@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Formations.EditModel
+@{
+    ViewData["Title"] = "Modifier une formation";
+}
+<div class="page-heading"><div><span class="eyebrow">PROGRAMME</span><h1>Modifier la formation</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<form method="post" class="form-card">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Formation.Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <partial name="_FormFields" for="Formation" />
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer les modifications</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

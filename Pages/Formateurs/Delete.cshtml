@@ -1,0 +1,11 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Formateurs.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer un formateur";
+}
+<div class="page-heading"><div><span class="eyebrow">CONFIRMATION</span><h1>Supprimer un formateur</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <div class="alert alert-warning">Confirmez-vous la suppression de <strong>@Model.Formateur.Prenom @Model.Formateur.Nom</strong> ? Cette action est irréversible.</div>
+    <dl class="row"><dt class="col-sm-3">Spécialité</dt><dd class="col-sm-9">@Model.Formateur.Specialite</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Formateur.Email</dd></dl>
+    <form method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger" type="submit">Confirmer la suppression</button> <a class="btn btn-light" asp-page="Index">Annuler</a></form>
+</section>

@@ -1,0 +1,37 @@
+@page
+@model CentreFormation.Pages.Stagiaires.IndexModel
+@{
+    ViewData["Title"] = "Stagiaires";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">RÉPERTOIRE</span><h1>Stagiaires</h1><p class="text-secondary mb-0">Consultez et gérez les dossiers des stagiaires.</p></div>
+    <a class="btn btn-primary" asp-page="Create">＋ Ajouter un stagiaire</a>
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4"><label class="visually-hidden" asp-for="Recherche">Recherche</label><input asp-for="Recherche" class="form-control" placeholder="Nom, prénom ou CNE" /></div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche)) { <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div> }
+    </form>
+    @if (Model.Stagiaires.Count == 0)
+    {
+        <p class="empty-state">Aucun stagiaire ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>Stagiaire</th><th>CNE</th><th>Niveau d'étude</th><th>Email</th><th>Inscription</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var stagiaire in Model.Stagiaires)
+                {
+                    <tr>
+                        <td><strong>@stagiaire.Prenom @stagiaire.Nom</strong></td><td>@stagiaire.CNE</td><td>@stagiaire.NiveauEtude</td><td>@stagiaire.Email</td><td>@stagiaire.DateInscription.ToString("dd/MM/yyyy")</td>
+                        <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@stagiaire.Id">Détails</a><a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@stagiaire.Id">Modifier</a>@if (User.IsInRole("Admin")) { <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@stagiaire.Id">Supprimer</a> }</div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

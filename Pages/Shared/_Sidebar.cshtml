@@ -1,0 +1,87 @@
+@{
+    var page = ViewContext.RouteData.Values["page"]?.ToString() ?? string.Empty;
+    bool IsCurrent(string target) => page.StartsWith(target, StringComparison.OrdinalIgnoreCase);
+    string Active(string target) => IsCurrent(target) ? "active" : string.Empty;
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Admin");
+    var hasApplicationRole = isAdmin || User.IsInRole("Employe");
+}
+<div class="sidebar-content">
+    <a class="brand" asp-page="@(isAuthenticated ? "/Dashboard/Index" : "/Index")">
+        <span class="brand-mark">GCF</span>
+        <span><strong>Gestion Centre de Formation</strong><small>Formation professionnelle</small></span>
+    </a>
+    @if (isAuthenticated && hasApplicationRole)
+    {
+        <div class="nav-caption">ESPACE DE TRAVAIL</div>
+        <nav class="side-nav" aria-label="Navigation principale">
+            <a class="side-link @Active("/Dashboard")" aria-current="@(IsCurrent("/Dashboard") ? "page" : null)" asp-page="/Dashboard/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
+                Tableau de bord
+            </a>
+            <a class="side-link @Active("/Stagiaires")" aria-current="@(IsCurrent("/Stagiaires") ? "page" : null)" asp-page="/Stagiaires/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.2a5.8 5.8 0 0 1 4.2 5.8" /></svg>
+                Stagiaires
+            </a>
+            @if (isAdmin)
+            {
+                <a class="side-link @Active("/Formateurs")" aria-current="@(IsCurrent("/Formateurs") ? "page" : null)" asp-page="/Formateurs/Index">
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0M5 4.5l-2 2 2 2M19 4.5l2 2-2 2" /></svg>
+                    Formateurs
+                </a>
+                <a class="side-link @Active("/Employes")" aria-current="@(IsCurrent("/Employes") ? "page" : null)" asp-page="/Employes/Index">
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="14" rx="2" /><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6M3.5 11h17M10 11v2h4v-2" /></svg>
+                    Employés
+                </a>
+            }
+            <a class="side-link @Active("/Formations")" aria-current="@(IsCurrent("/Formations") ? "page" : null)" asp-page="/Formations/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5zM4 4.5v17M8 6h8M8 10h8" /></svg>
+                Formations
+            </a>
+            <a class="side-link @Active("/Salles")" aria-current="@(IsCurrent("/Salles") ? "page" : null)" asp-page="/Salles/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20V5.5L12 2l7 3.5V20M9 20v-5h6v5M9 8h.01M15 8h.01" /></svg>
+                Salles
+            </a>
+            <a class="side-link @Active("/Inscriptions")" aria-current="@(IsCurrent("/Inscriptions") ? "page" : null)" asp-page="/Inscriptions/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14A1.5 1.5 0 0 1 20.5 5v15L17 18l-3.5 2-3.5-2L6.5 20 3.5 18V5A1.5 1.5 0 0 1 5 3.5zM8 8h8M8 12h8" /></svg>
+                Inscriptions
+            </a>
+            @if (isAdmin)
+            {
+                <a class="side-link @Active("/Users")" aria-current="@(IsCurrent("/Users") ? "page" : null)" asp-page="/Users/Index">
+                    <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M18 7v6M15 10h6" /></svg>
+                    Utilisateurs
+                </a>
+            }
+        </nav>
+        <div class="sidebar-note">
+            <span class="status-dot"></span>
+            <span><strong>Espace sécurisé</strong><small>@(isAdmin ? "Administration" : "Employé")</small></span>
+        </div>
+    }
+    else if (!isAuthenticated)
+    {
+        <div class="nav-caption">ACCÈS</div>
+        <nav class="side-nav" aria-label="Navigation publique">
+            <a class="side-link @Active("/Index")" aria-current="@(IsCurrent("/Index") ? "page" : null)" asp-page="/Index">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7" /></svg>
+                Accueil
+            </a>
+            <a class="side-link @Active("/Account/Login")" aria-current="@(IsCurrent("/Account/Login") ? "page" : null)" asp-page="/Account/Login">
+                <svg class="side-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9" /></svg>
+                Connexion
+            </a>
+        </nav>
+        <div class="sidebar-note">
+            <span class="status-dot"></span>
+            <span><strong>Accès sécurisé</strong><small>Connexion réservée</small></span>
+        </div>
+    }
+    else
+    {
+        <div class="sidebar-note">
+            <span class="status-dot status-dot-muted"></span>
+            <span><strong>Accès non attribué</strong><small>Contactez un administrateur</small></span>
+        </div>
+    }
+</div>

@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Formations.DetailsModel
+@{
+    ViewData["Title"] = "Détails de la formation";
+}
+<div class="page-heading"><div><span class="eyebrow">PROGRAMME</span><h1>Détails de la formation</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <h2 class="h5 mb-4">@Model.Formation.Intitule</h2>
+    <dl class="row mb-4">
+        <dt class="col-sm-4">Description</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Formation.Description) ? "—" : Model.Formation.Description)</dd>
+        <dt class="col-sm-4">Date de début</dt><dd class="col-sm-8">@Model.Formation.DateDebut.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Date de fin</dt><dd class="col-sm-8">@Model.Formation.DateFin.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Prix</dt><dd class="col-sm-8">@Model.Formation.Prix.ToString("N2") MAD</dd>
+        <dt class="col-sm-4">Durée</dt><dd class="col-sm-8">@Model.Formation.NombreHeures heures</dd>
+        <dt class="col-sm-4">Salle</dt><dd class="col-sm-8">@Model.Formation.Salle.Nom (@Model.Formation.Salle.Capacite places)</dd>
+    </dl>
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Formation.Id">Modifier</a>
+</section>

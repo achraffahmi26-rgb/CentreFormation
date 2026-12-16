@@ -1,0 +1,23 @@
+@page
+@model CentreFormation.Pages.Employes.CreateModel
+@{
+    ViewData["Title"] = "Ajouter un employé";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ÉQUIPE DU CENTRE</span><h1>Ajouter un employé</h1></div>
+    <a class="btn btn-outline-secondary" asp-page="Index">← Retour aux employés</a>
+</div>
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Input.Nom" class="form-label"></label><input asp-for="Input.Nom" class="form-control" /><span asp-validation-for="Input.Nom" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Prenom" class="form-label"></label><input asp-for="Input.Prenom" class="form-control" /><span asp-validation-for="Input.Prenom" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" /><span asp-validation-for="Input.Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Telephone" class="form-label"></label><input asp-for="Input.Telephone" class="form-control" /><span asp-validation-for="Input.Telephone" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.DateNaissance" class="form-label"></label><input asp-for="Input.DateNaissance" type="date" class="form-control" /><span asp-validation-for="Input.DateNaissance" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.DateEmbauche" class="form-label"></label><input asp-for="Input.DateEmbauche" type="date" class="form-control" /><span asp-validation-for="Input.DateEmbauche" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.SalaireBase" class="form-label"></label><input asp-for="Input.SalaireBase" class="form-control" /><span asp-validation-for="Input.SalaireBase" class="text-danger"></span></div>
+    </div>
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

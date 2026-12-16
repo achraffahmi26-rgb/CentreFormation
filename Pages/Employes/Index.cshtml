@@ -1,0 +1,47 @@
+@page
+@model CentreFormation.Pages.Employes.IndexModel
+@{
+    ViewData["Title"] = "Employés";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ÉQUIPE DU CENTRE</span><h1>Employés</h1><p class="text-secondary mb-0">Gérez les employés qui ne sont pas formateurs.</p></div>
+    <a class="btn btn-primary" asp-page="Create">＋ Ajouter un employé</a>
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="visually-hidden" asp-for="Recherche">Recherche</label>
+            <input asp-for="Recherche" class="form-control" placeholder="Nom, prénom ou e-mail" />
+        </div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche))
+        {
+            <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div>
+        }
+    </form>
+    @if (Model.Employes.Count == 0)
+    {
+        <p class="empty-state">Aucun employé ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table data-table align-middle">
+                <thead><tr><th>Employé</th><th>E-mail</th><th>Téléphone</th><th>Date d'embauche</th><th>Salaire de base</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var employe in Model.Employes)
+                {
+                    <tr>
+                        <td><strong>@employe.Prenom @employe.Nom</strong></td>
+                        <td>@employe.Email</td>
+                        <td>@(string.IsNullOrWhiteSpace(employe.Telephone) ? "—" : employe.Telephone)</td>
+                        <td>@employe.DateEmbauche.ToString("dd/MM/yyyy")</td>
+                        <td>@employe.SalaireBase.ToString("N2") MAD</td>
+                        <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@employe.Id">Détails</a><a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@employe.Id">Modifier</a><a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@employe.Id">Supprimer</a></div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,23 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Stagiaires.EditModel
+@{
+    ViewData["Title"] = "Modifier un stagiaire";
+}
+<div class="page-heading"><div><span class="eyebrow">DOSSIER STAGIAIRE</span><h1>Modifier les informations</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<form method="post" class="form-card">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Stagiaire.Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Stagiaire.Nom" class="form-label"></label><input asp-for="Stagiaire.Nom" class="form-control" /><span asp-validation-for="Stagiaire.Nom" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.Prenom" class="form-label"></label><input asp-for="Stagiaire.Prenom" class="form-control" /><span asp-validation-for="Stagiaire.Prenom" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.CNE" class="form-label"></label><input asp-for="Stagiaire.CNE" class="form-control" /><span asp-validation-for="Stagiaire.CNE" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.NiveauEtude" class="form-label"></label><input asp-for="Stagiaire.NiveauEtude" class="form-control" /><span asp-validation-for="Stagiaire.NiveauEtude" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.Email" class="form-label"></label><input asp-for="Stagiaire.Email" class="form-control" /><span asp-validation-for="Stagiaire.Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.Telephone" class="form-label"></label><input asp-for="Stagiaire.Telephone" class="form-control" /><span asp-validation-for="Stagiaire.Telephone" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.DateNaissance" class="form-label"></label><input asp-for="Stagiaire.DateNaissance" type="date" class="form-control" /><span asp-validation-for="Stagiaire.DateNaissance" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Stagiaire.DateInscription" class="form-label"></label><input asp-for="Stagiaire.DateInscription" type="date" class="form-control" /><span asp-validation-for="Stagiaire.DateInscription" class="text-danger"></span></div>
+    </div>
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer les modifications</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

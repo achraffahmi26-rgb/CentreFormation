@@ -1,0 +1,12 @@
+@page
+@model CentreFormation.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Accès refusé";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">AUTORISATION</span><h1>Accès refusé</h1></div>
+</div>
+<section class="content-card">
+    <p>Votre compte ne dispose pas des droits nécessaires pour consulter cette page.</p>
+    <a class="btn btn-primary" asp-page="/Dashboard/Index">Retour au tableau de bord</a>
+</section>

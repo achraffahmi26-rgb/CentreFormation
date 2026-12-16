@@ -1,0 +1,39 @@
+@page
+@model CentreFormation.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+<section class="auth-shell">
+    <div class="auth-intro">
+        <span class="eyebrow">ESPACE SÉCURISÉ</span>
+        <h1>Bienvenue dans votre espace de gestion.</h1>
+        <p>Connectez-vous avec les identifiants fournis par l’administrateur de votre centre.</p>
+        <a class="auth-home-link" asp-page="/Index">← Retour à l’accueil</a>
+    </div>
+    <div class="auth-card">
+        <div class="auth-card-heading">
+            <span class="auth-mark" aria-hidden="true">GCF</span>
+            <div><h2>Connexion</h2><p>Accédez à votre espace de travail</p></div>
+        </div>
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Input.UserName" class="form-label"></label>
+                <input asp-for="Input.UserName" class="form-control" autocomplete="username" autofocus />
+                <span asp-validation-for="Input.UserName" class="field-error"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label"></label>
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Input.Password" class="field-error"></span>
+            </div>
+            <div class="form-check mb-4">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label asp-for="Input.RememberMe" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100">Se connecter</button>
+        </form>
+        <p class="auth-footnote">La création des comptes est réservée à l’administration.</p>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,12 @@
+@page
+@model CentreFormation.Pages.Salles.CreateModel
+@{
+    ViewData["Title"] = "Ajouter une salle";
+}
+<div class="page-heading"><div><span class="eyebrow">NOUVEL ESPACE</span><h1>Ajouter une salle</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <partial name="_FormFields" for="Salle" />
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

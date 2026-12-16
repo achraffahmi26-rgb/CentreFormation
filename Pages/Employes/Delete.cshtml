@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Employes.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer un employé";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">CONFIRMATION</span><h1>Supprimer un employé</h1></div>
+    <a class="btn btn-outline-secondary" asp-page="Index">← Retour aux employés</a>
+</div>
+<section class="detail-card">
+    <p>Confirmez-vous la suppression de <strong>@Model.Employe.Prenom @Model.Employe.Nom</strong> ?</p>
+    <form method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+        <a asp-page="Index" class="btn btn-light">Annuler</a>
+    </form>
+</section>

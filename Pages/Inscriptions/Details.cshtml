@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Inscriptions.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'inscription";
+}
+<div class="page-heading"><div><span class="eyebrow">DOSSIER D'INSCRIPTION</span><h1>Détails</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <h2 class="h5 mb-4">@Model.Inscription.Stagiaire.Prenom @Model.Inscription.Stagiaire.Nom</h2>
+    <dl class="row mb-4">
+        <dt class="col-sm-4">Formation</dt><dd class="col-sm-8">@Model.Inscription.Formation.Intitule</dd>
+        <dt class="col-sm-4">Date d'inscription</dt><dd class="col-sm-8">@Model.Inscription.DateInscription.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Statut</dt><dd class="col-sm-8"><span class="badge-status">@Model.Inscription.Statut</span></dd>
+    </dl>
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Inscription.Id">Modifier le statut</a>
+</section>

@@ -1,0 +1,25 @@
+@page
+@model CentreFormation.Pages.Inscriptions.CreateModel
+@{
+    ViewData["Title"] = "Nouvelle inscription";
+}
+<div class="page-heading"><div><span class="eyebrow">NOUVEAU DOSSIER</span><h1>Inscrire un stagiaire</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+@if (!Model.Stagiaires.Any() || !Model.Formations.Any())
+{
+    <div class="alert alert-warning">
+        Pour créer une inscription, il faut au moins un stagiaire et une formation.
+        @if (!Model.Stagiaires.Any()) { <a asp-page="/Stagiaires/Create">Ajouter un stagiaire</a> }
+        @if (!Model.Formations.Any()) { <a asp-page="/Formations/Create">Ajouter une formation</a> }
+    </div>
+}
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Inscription.StagiaireId" class="form-label">Stagiaire</label><select asp-for="Inscription.StagiaireId" asp-items="Model.Stagiaires" class="form-select"><option value="">Choisir un stagiaire</option></select><span asp-validation-for="Inscription.StagiaireId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Inscription.FormationId" class="form-label">Formation</label><select asp-for="Inscription.FormationId" asp-items="Model.Formations" class="form-select"><option value="">Choisir une formation</option></select><span asp-validation-for="Inscription.FormationId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Inscription.DateInscription" class="form-label"></label><input asp-for="Inscription.DateInscription" type="date" class="form-control" /><span asp-validation-for="Inscription.DateInscription" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Inscription.Statut" class="form-label"></label><select asp-for="Inscription.Statut" asp-items="Model.Statuts" class="form-select"></select><span asp-validation-for="Inscription.Statut" class="text-danger"></span></div>
+    </div>
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary" disabled="@(!Model.Stagiaires.Any() || !Model.Formations.Any())">Enregistrer l'inscription</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

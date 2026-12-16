@@ -1,0 +1,11 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Stagiaires.DeleteModel
+@{
+    ViewData["Title"] = "Supprimer un stagiaire";
+}
+<div class="page-heading"><div><span class="eyebrow">CONFIRMATION</span><h1>Supprimer un stagiaire</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<section class="detail-card">
+    <div class="alert alert-warning">Confirmez-vous la suppression de <strong>@Model.Stagiaire.Prenom @Model.Stagiaire.Nom</strong> ? Cette action est irréversible.</div>
+    <dl class="row"><dt class="col-sm-3">CNE</dt><dd class="col-sm-9">@Model.Stagiaire.CNE</dd><dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Stagiaire.Email</dd></dl>
+    <form method="post"><input type="hidden" asp-for="Id" /><button class="btn btn-danger" type="submit">Confirmer la suppression</button> <a class="btn btn-light" asp-page="Index">Annuler</a></form>
+</section>

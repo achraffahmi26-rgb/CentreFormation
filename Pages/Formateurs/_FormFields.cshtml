@@ -1,0 +1,12 @@
+@model CentreFormation.Models.Formateur
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="Nom" class="form-label"></label><input asp-for="Nom" class="form-control" /><span asp-validation-for="Nom" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Prenom" class="form-label"></label><input asp-for="Prenom" class="form-control" /><span asp-validation-for="Prenom" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Specialite" class="form-label"></label><input asp-for="Specialite" class="form-control" /><span asp-validation-for="Specialite" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Telephone" class="form-label"></label><input asp-for="Telephone" class="form-control" /><span asp-validation-for="Telephone" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateNaissance" class="form-label"></label><input asp-for="DateNaissance" type="date" class="form-control" /><span asp-validation-for="DateNaissance" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateEmbauche" class="form-label"></label><input asp-for="DateEmbauche" type="date" class="form-control" /><span asp-validation-for="DateEmbauche" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="SalaireBase" class="form-label"></label><div class="input-group"><input asp-for="SalaireBase" type="number" step="0.01" min="0" class="form-control" /><span class="input-group-text">MAD</span></div><span asp-validation-for="SalaireBase" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="NombreHeures" class="form-label"></label><input asp-for="NombreHeures" type="number" min="0" class="form-control" /><span asp-validation-for="NombreHeures" class="text-danger"></span></div>
+</div>

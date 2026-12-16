@@ -1,0 +1,31 @@
+@page
+@model CentreFormation.Pages.Inscriptions.IndexModel
+@{
+    ViewData["Title"] = "Inscriptions";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">SUIVI DES DOSSIERS</span><h1>Inscriptions</h1><p class="text-secondary mb-0">Suivez les demandes et les participations aux formations.</p></div>
+    <a class="btn btn-primary" asp-page="Create">＋ Nouvelle inscription</a>
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4"><label class="visually-hidden" asp-for="Recherche">Recherche</label><input asp-for="Recherche" class="form-control" placeholder="Stagiaire ou formation" /></div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche)) { <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div> }
+    </form>
+    @if (Model.Inscriptions.Count == 0)
+    {
+        <p class="empty-state">Aucune inscription ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle">
+            <thead><tr><th>Stagiaire</th><th>Formation</th><th>Date</th><th>Statut</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>@foreach (var inscription in Model.Inscriptions)
+            {
+                <tr><td><strong>@inscription.Stagiaire.Prenom @inscription.Stagiaire.Nom</strong><div class="text-secondary small">@inscription.Stagiaire.CNE</div></td><td>@inscription.Formation.Intitule</td><td>@inscription.DateInscription.ToString("dd/MM/yyyy")</td><td><span class="badge-status">@inscription.Statut</span></td>
+                <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@inscription.Id">Détails</a><a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@inscription.Id">Statut</a>@if (User.IsInRole("Admin")) { <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@inscription.Id">Supprimer</a> }</div></td></tr>
+            }</tbody>
+        </table></div>
+    }
+</section>

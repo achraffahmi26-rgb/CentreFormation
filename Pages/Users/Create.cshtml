@@ -1,0 +1,22 @@
+@page
+@model CentreFormation.Pages.Users.CreateModel
+@{
+    ViewData["Title"] = "Créer un compte Employé";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">NOUVEAU COMPTE</span><h1>Créer un compte Employé</h1></div>
+    <a class="btn btn-outline-secondary" asp-page="Index">← Retour aux utilisateurs</a>
+</div>
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Input.NomComplet" class="form-label"></label><input asp-for="Input.NomComplet" class="form-control" autocomplete="name" /><span asp-validation-for="Input.NomComplet" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Identifiant" class="form-label"></label><input asp-for="Input.Identifiant" class="form-control" autocomplete="username" /><span asp-validation-for="Input.Identifiant" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.Email" class="form-label"></label><input asp-for="Input.Email" class="form-control" autocomplete="email" /><span asp-validation-for="Input.Email" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.MotDePasse" class="form-label"></label><input asp-for="Input.MotDePasse" class="form-control" autocomplete="new-password" /><span asp-validation-for="Input.MotDePasse" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Input.ConfirmationMotDePasse" class="form-label"></label><input asp-for="Input.ConfirmationMotDePasse" class="form-control" autocomplete="new-password" /><span asp-validation-for="Input.ConfirmationMotDePasse" class="text-danger"></span></div>
+    </div>
+    <p class="text-secondary small mt-3">Le nouveau compte reçoit uniquement le rôle Employé. Les mots de passe sont stockés sous forme hachée par Identity.</p>
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Créer le compte</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

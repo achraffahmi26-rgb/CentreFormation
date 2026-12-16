@@ -1,0 +1,40 @@
+@page
+@model CentreFormation.Pages.Salles.IndexModel
+@{
+    ViewData["Title"] = "Salles";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ESPACES DE FORMATION</span><h1>Salles</h1><p class="text-secondary mb-0">Consultez les capacités et les équipements disponibles.</p></div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary" asp-page="Create">＋ Ajouter une salle</a>
+    }
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4">
+            <label class="visually-hidden" asp-for="Recherche">Recherche</label>
+            <input asp-for="Recherche" class="form-control" placeholder="Nom ou équipement" />
+        </div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche))
+        {
+            <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div>
+        }
+    </form>
+    @if (Model.Salles.Count == 0)
+    {
+        <p class="empty-state">Aucune salle ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle">
+            <thead><tr><th>Salle</th><th>Capacité</th><th>Équipements</th><th>Disponibilité</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>@foreach (var salle in Model.Salles)
+            {
+                <tr><td><strong>@salle.Nom</strong></td><td>@salle.Capacite places</td><td>@(string.IsNullOrWhiteSpace(salle.Equipement) ? "—" : salle.Equipement)</td><td><span class="badge-status @(salle.Disponibilite ? "" : "text-secondary")">@(salle.Disponibilite ? "Disponible" : "Indisponible")</span></td>
+                <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@salle.Id">Détails</a>@if (User.IsInRole("Admin")) { <a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@salle.Id">Modifier</a><a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@salle.Id">Supprimer</a> }</div></td></tr>
+            }</tbody>
+        </table></div>
+    }
+</section>

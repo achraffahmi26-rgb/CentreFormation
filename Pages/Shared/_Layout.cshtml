@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gestion Centre de Formation</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CentreFormation.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar d-none d-lg-flex">
+            <partial name="_Sidebar" />
+        </aside>
+
+        <div class="offcanvas offcanvas-start mobile-sidebar d-lg-none" tabindex="-1" id="navigationMobile" aria-labelledby="navigationMobileLabel">
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title h5" id="navigationMobileLabel">Gestion Centre de Formation</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
+            </div>
+            <div class="offcanvas-body p-0">
+                <partial name="_Sidebar" />
+            </div>
+        </div>
+
+        <div class="main-area">
+            <header class="topbar">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#navigationMobile" aria-controls="navigationMobile" aria-label="Ouvrir le menu">
+                    <span aria-hidden="true">☰</span>
+                </button>
+                <div class="topbar-title">
+                    <span class="eyebrow">Gestion Centre de Formation</span>
+                    <strong>@ViewData["Title"]</strong>
+                </div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="account-summary">
+                        <span>
+                            <strong>@(User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? User.Identity.Name)</strong>
+                            <small>@(User.IsInRole("Admin") ? "Admin" : User.IsInRole("Employe") ? "Employé" : "Accès limité")</small>
+                        </span>
+                        <form method="post" asp-page="/Account/Logout">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary" aria-label="Se déconnecter">Déconnexion</button>
+                        </form>
+                    </div>
+                }
+                else
+                {
+                    <a class="btn btn-sm btn-outline-secondary login-link" asp-page="/Account/Login">Connexion</a>
+                }
+                <span class="topbar-date">@DateTime.Today.ToString("dddd d MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))</span>
+            </header>
+
+            <main class="page-content" role="main">
+                @if (TempData["Succes"] is string succes)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="status" aria-live="polite">
+                        @succes
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                    </div>
+                }
+                @if (TempData["Erreur"] is string erreur)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert" aria-live="assertive">
+                        @erreur
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+            <footer class="page-footer">Gestion Centre de Formation · Gestion des formations</footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

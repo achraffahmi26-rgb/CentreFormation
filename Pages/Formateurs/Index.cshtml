@@ -1,0 +1,31 @@
+@page
+@model CentreFormation.Pages.Formateurs.IndexModel
+@{
+    ViewData["Title"] = "Formateurs";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">ÉQUIPE PÉDAGOGIQUE</span><h1>Formateurs</h1><p class="text-secondary mb-0">Gérez les profils et les informations de l'équipe.</p></div>
+    <a class="btn btn-primary" asp-page="Create">＋ Ajouter un formateur</a>
+</div>
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-center mb-3">
+        <div class="col-12 col-md-6 col-lg-4"><label class="visually-hidden" asp-for="Recherche">Recherche</label><input asp-for="Recherche" class="form-control" placeholder="Nom, prénom ou spécialité" /></div>
+        <div class="col-auto"><button class="btn btn-outline-primary" type="submit">Rechercher</button></div>
+        @if (!string.IsNullOrWhiteSpace(Model.Recherche)) { <div class="col-auto"><a class="btn btn-outline-secondary" asp-page="Index">Effacer</a></div> }
+    </form>
+    @if (Model.Formateurs.Count == 0)
+    {
+        <p class="empty-state">Aucun formateur ne correspond à la recherche.</p>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle">
+            <thead><tr><th>Formateur</th><th>Spécialité</th><th>Email</th><th>Salaire de base</th><th>Heures</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>@foreach (var formateur in Model.Formateurs)
+            {
+                <tr><td><strong>@formateur.Prenom @formateur.Nom</strong></td><td>@formateur.Specialite</td><td>@formateur.Email</td><td>@formateur.SalaireBase.ToString("N2") MAD</td><td>@formateur.NombreHeures</td>
+                <td><div class="table-actions justify-content-end"><a class="btn btn-sm btn-light" asp-page="Details" asp-route-id="@formateur.Id">Détails</a><a class="btn btn-sm btn-light" asp-page="Edit" asp-route-id="@formateur.Id">Modifier</a><a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@formateur.Id">Supprimer</a></div></td></tr>
+            }</tbody>
+        </table></div>
+    }
+</section>

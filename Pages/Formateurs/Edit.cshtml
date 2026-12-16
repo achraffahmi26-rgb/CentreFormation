@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Formateurs.EditModel
+@{
+    ViewData["Title"] = "Modifier un formateur";
+}
+<div class="page-heading"><div><span class="eyebrow">PROFIL FORMATEUR</span><h1>Modifier les informations</h1></div><a class="btn btn-outline-secondary" asp-page="Index">← Retour à la liste</a></div>
+<form method="post" class="form-card">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="Formateur.Id" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <partial name="_FormFields" for="Formateur" />
+    <div class="d-flex gap-2 mt-4"><button type="submit" class="btn btn-primary">Enregistrer les modifications</button><a asp-page="Index" class="btn btn-light">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

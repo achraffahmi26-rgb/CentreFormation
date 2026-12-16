@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model CentreFormation.Pages.Employes.DetailsModel
+@{
+    ViewData["Title"] = "Détails de l'employé";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">DOSSIER DU PERSONNEL</span><h1>Détails de l'employé</h1></div>
+    <div class="d-flex gap-2"><a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Employe.Id">Modifier</a><a class="btn btn-outline-secondary" asp-page="Index">Retour</a></div>
+</div>
+<section class="detail-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Nom complet</dt><dd class="col-sm-8">@Model.Employe.Prenom @Model.Employe.Nom</dd>
+        <dt class="col-sm-4">Adresse e-mail</dt><dd class="col-sm-8">@Model.Employe.Email</dd>
+        <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Employe.Telephone) ? "—" : Model.Employe.Telephone)</dd>
+        <dt class="col-sm-4">Date de naissance</dt><dd class="col-sm-8">@Model.Employe.DateNaissance.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Date d'embauche</dt><dd class="col-sm-8">@Model.Employe.DateEmbauche.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-4">Salaire de base</dt><dd class="col-sm-8">@Model.Employe.SalaireBase.ToString("N2") MAD</dd>
+    </dl>
+</section>
