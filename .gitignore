@@ -23,10 +23,3 @@ appsettings.Development.json
 appsettings.Local.json
 *.pfx
 *.key
-
-# Logs / OS
-*.log
-.DS_Store
-Thumbs.db
-coverage/
-*.trx

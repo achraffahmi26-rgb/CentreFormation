@@ -8,19 +8,19 @@ a.navbar-brand {
 }
 
 a {
-  color: #5b2a86;
+  color: #0077cc;
 }
 
 .btn-primary {
   color: #fff;
-  background-color: #5b2a86;
-  border-color: #2e1547;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
 }
 
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
   color: #fff;
-  background-color: #5b2a86;
-  border-color: #2e1547;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
 }
 
 .border-top {

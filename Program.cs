@@ -54,7 +54,6 @@ builder.Services.AddRazorPages(options =>
         options.Conventions.AllowAnonymousToPage("/Account/Login");
         options.Conventions.AllowAnonymousToPage("/Account/AccessDenied");
         options.Conventions.AllowAnonymousToPage("/Error");
-        options.Conventions.AllowAnonymousToPage("/Privacy");
 
         options.Conventions.AuthorizePage("/Dashboard/Index", AppPolicies.AdminOrEmploye);
 
@@ -126,12 +125,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-// En développement local (HTTP simple, démo, tests), la redirection
-// HTTPS casse l'accès ; elle reste active hors développement.
-if (!app.Environment.IsDevelopment())
-{
-    app.UseHttpsRedirection();
-}
+app.UseHttpsRedirection();
 
 app.UseRequestLocalization();
 
