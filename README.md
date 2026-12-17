@@ -2,13 +2,21 @@
 
 Application web de gestion d'un centre de formation : stagiaires, formateurs,
 employés, formations, salles et inscriptions, avec connexion sécurisée et
-rôles **Admin** / **Employé**. Interface en thème « verre profond » (glassmorphism) : barre latérale
-sombre vert forêt et prune, touche ambre, cartes translucides floutées
-sur fond chaud, bordures fines et ombres profondes.
+rôles **Admin** / **Employé**. Interface en thème « verre profond » (glassmorphism) : identité prune
+dominante (`#2e1547` / `#5b2a86`) et touche ambre (`#f0a832`), barre
+latérale prune sombre, cartes translucides floutées sur fond chaud,
+bordures fines et ombres profondes.
 
-![Page d'accueil](docs/screenshots/accueil.png)
-![Tableau de bord](docs/screenshots/tableau-de-bord.png)
-![Formations](docs/screenshots/formations.png)
+## Captures d'écran
+
+![Page d'accueil](docs/screenshots/01-accueil.png)
+![Connexion](docs/screenshots/02-connexion.png)
+![Tableau de bord](docs/screenshots/03-tableau-de-bord.png)
+![Formations](docs/screenshots/04-formations.png)
+![Inscriptions](docs/screenshots/05-inscriptions.png)
+![Stagiaires](docs/screenshots/06-stagiaires.png)
+![Nouvelle formation](docs/screenshots/nouvelle-formation.png)
+![Tableau de bord — mobile](docs/screenshots/tableau-de-bord-mobile.png)
 
 ## Fonctionnalités
 
